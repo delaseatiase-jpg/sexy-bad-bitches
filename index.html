@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Employee Rating System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      height: 100vh;
+      gap: 20px;
+      padding-top: 20px;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 350px;
+    }
+    h2 {
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input, button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #007BFF;
+      color: white;
+      border: none;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .result {
+      margin-top: 15px;
+      padding: 10px;
+      background: #e9ecef;
+      border-radius: 5px;
+    }
+    .leaderboard {
+      margin-top: 20px;
+    }
+    .leaderboard ul {
+      list-style: none;
+      padding: 0;
+    }
+    .leaderboard li {
+      background: #f1f1f1;
+      margin: 5px 0;
+      padding: 8px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Employee Rating</h2>
+
+  <label>Employee Name</label>
+  <input type="text" id="name">
+
+  <label>Personality (1-10)</label>
+  <input type="number" id="personality" min="1" max="10">
+
+  <label>Face (1-10)</label>
+  <input type="number" id="face" min="1" max="10">
+
+  <label>Body (1-10)</label>
+  <input type="number" id="body" min="1" max="10">
+
+  <button onclick="rateEmployee()">Submit Rating</button>
+
+  <div class="result" id="result"></div>
+
+  <div class="leaderboard">
+    <h3>Leaderboard</h3>
+    <ul id="leaderboardList"></ul>
+  </div>
+</div>
+
+<script>
+let leaderboard = [];
+
+function rateEmployee() {
+  const name = document.getElementById('name').value;
+  const personality = parseInt(document.getElementById('personality').value);
+  const face = parseInt(document.getElementById('face').value);
+  const body = parseInt(document.getElementById('body').value);
+
+  if (!name || !personality || !face || !body) {
+    alert('Please fill all fields');
+    return;
+  }
+
+  const average = ((personality + face + body) / 3).toFixed(1);
+
+  leaderboard.push({ name, average });
+
+  leaderboard.sort((a, b) => b.average - a.average);
+
+  displayLeaderboard();
+
+  document.getElementById('result').innerHTML = 
+    `<strong>${name}</strong><br>
+     Personality: ${personality}<br>
+     Face: ${face}<br>
+     Body: ${body}<br>
+     <strong>Average Score: ${average}</strong>`;
+}
+
+function displayLeaderboard() {
+  const list = document.getElementById('leaderboardList');
+  list.innerHTML = '';
+
+  leaderboard.forEach((emp, index) => {
+    const li = document.createElement('li');
+    li.innerHTML = `${index + 1}. ${emp.name} - ${emp.average}`;
+    list.appendChild(li);
+  });
+}
+</script>
+
+</body>
+</html>
